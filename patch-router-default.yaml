@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: router-default
+  namespace: openshift-ingress
+spec:
+  template:
+    spec:
+      volumes:
+        - name: router-haproxy-custom
+          configMap:
+            name: router-haproxy-custom
+      containers:
+        - name: router
+          volumeMounts:
+            - name: router-haproxy-custom
+              mountPath: /var/lib/haproxy/conf/haproxy-config.template
+              subPath: haproxy-config.template
+          env:
+            - name: ROUTER_TEMPLATE_FILE
+              value: /var/lib/haproxy/conf/haproxy-config.template
+

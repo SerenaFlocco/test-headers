@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: router-haproxy-custom
+  namespace: openshift-ingress
+data:
+  haproxy-config.template: |
+    {{ include "haproxy-config.template" }}
+
+    # Regole custom applicate al frontend pubblico
+    frontend public
+      # Rimuove gli hop-by-hop headers RFC 7230
+      http-request del-header Connection
+      http-request del-header Keep-Alive
+      http-request del-header Proxy-Authenticate
+      http-request del-header Proxy-Authorization
+      http-request del-header TE
+      http-request del-header Trailer
+      http-request del-header Transfer-Encoding
+      http-request del-header Upgrade
